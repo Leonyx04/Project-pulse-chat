@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-base-100 text-base-content;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Received messages sit on a quiet surface; your own use the primary colour. */
+  .chat-start .chat-bubble {
+    background-color: oklch(var(--b3));
+    color: oklch(var(--bc));
+  }
+
+  /* The ring that radiates from an online contact's status dot. */
+  .presence-dot {
+    animation: presence-ring 2.4s ease-out infinite;
+  }
+
+  /* A heartbeat line that draws itself, then wipes out. */
+  .pulse-line {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: pulse-draw 4.8s ease-in-out infinite;
+    animation-delay: var(--pulse-delay, 0s);
+  }
+}
+
+@keyframes presence-ring {
+  0% {
+    box-shadow: 0 0 0 0 oklch(var(--su) / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 7px oklch(var(--su) / 0);
+  }
+}
+
+@keyframes pulse-draw {
+  0% {
+    stroke-dashoffset: 600;
+  }
+  55% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-dot {
+    animation: none;
+  }
+  .pulse-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
